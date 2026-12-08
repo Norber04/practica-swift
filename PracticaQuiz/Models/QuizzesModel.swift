@@ -11,7 +11,13 @@ class QuizzesModel {
     var quizzes = [Quiz]()
 
     var solvedQuizzes: Set<Int> = []
-    var TotalsolvedQuizzes: Set<Int> = []
+    var totalSolvedQuizzes: Set<Int> = []
+
+    init() {
+        if let record = UserDefaults.standard.array(forKey: "record") as? [Int] {
+            totalSolvedQuizzes = Set(record)
+        }
+    }
 
     //descargar los datos del repositorio
     func download() async throws(QuizzesModelError) {
@@ -85,5 +91,12 @@ class QuizzesModel {
 
         newValue = favouriteDTO.favourite
         quizzes[quizIndex].favourite = newValue
+    }
+
+    func addSolved(quizId: Int) {
+        solvedQuizzes.insert(quizId)
+        totalSolvedQuizzes.insert(quizId)
+
+        UserDefaults.standard.set(Array(totalSolvedQuizzes), forKey: "record")
     }
 }

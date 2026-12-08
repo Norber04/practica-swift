@@ -27,7 +27,21 @@ struct QuizzesListView: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placcement: .navigationBarTrailing) {
+                ToolbarItemGroup(placement: .navigationBarLeading) {
+                    Label("\(quizzesModel.solvedQuizzes.count)", systemImage: "hand.thumbsup")
+                        .font(.footnote)
+                        .foregroundStyle(.Greeen)
+                        .labelStyle(.titleAndIcon)
+                        .fixedSize()
+
+                    Label("\(quizzesModel.totalSolvedQuizzes.count)", systemImage: "medal")
+                        .font(.footnote)
+                        .foregroundStyle(.Red)
+                        .labelStyle(.titleAndIcon)
+                        .fixedSize()
+                }
+
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         Task {
                             do {

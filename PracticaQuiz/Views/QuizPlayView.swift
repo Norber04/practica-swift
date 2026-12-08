@@ -123,8 +123,11 @@ struct QuizPlayView: View {
                     checkingResponse = false
                 }
                 checkResult = try await quizzesModel.checkAnswer(answer, quiz.id)
-                showingCheckResultAlert = True
 
+                if checkResult {
+                    quizzesModel.addSolved(quizId: quiz.id)
+                }
+                showingCheckResultAlert = True
             } catch {
                 self.error = error
             }
