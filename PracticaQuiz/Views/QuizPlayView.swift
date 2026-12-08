@@ -2,6 +2,8 @@ import SwiftUI
 
 struct QuizPlayView: View {
 
+    @Enviroment(\.verticalSizeClass) var verticalSizeClass
+
     @Enviroment(QuizzesModel.self) var QuizzesModel: QuizzesModel
 
     var quiz: Quiz
@@ -16,21 +18,29 @@ struct QuizPlayView: View {
 
     var body: some View {
         Vstack {
-
             title
-
             Spacer()
-
-            responseInput
-
-            Spacer()
-
-            attachment
-                .padding(.all, 10)
-
-            Spacer()
-
-            atuthor
+            if verticalSizeClass == .regular {
+                Vstack {
+                    responseInput
+                    Spacer()
+                    attachment
+                        .padding(.all, 10)
+                    Spacer()
+                    atuthor
+                }
+            } else {
+                Hstack {
+                    Vstack {
+                        responseInput
+                        Spacer()
+                        atuthor
+                    }
+                    attachment
+                        .padding(.all, 10)
+                    Spacer()
+                }
+            }
         }
         .padding(.all, 10)
         .navigationTitle(Text("Play"))
@@ -42,8 +52,15 @@ struct QuizPlayView: View {
             Text(quiz.question)
                 .lineLimit(4)
                 .font(.largeTitle)
-
-            Image(quiz.fauvorite ? .starYellow : .starGrey)
+            Button {
+                toggleFavourite()
+            } label: {
+                Image(quiz.fauvorite ? .starYellow : .starGrey)
+                    .resizeable()
+                    .frame(width: 30, height: 30)
+                    .scaleToFill()
+                    .shadow(color: .black, radius: 8, x: 0, y: 0)
+            }
         }
     }
 
@@ -108,6 +125,16 @@ struct QuizPlayView: View {
                 checkResult = try await quizzesModel.checkAnswer(answer, quiz.id)
                 showingCheckResultAlert = True
 
+            } catch {
+                self.error = error
+            }
+        }
+    }
+
+    func toggleFavourite() {
+        Task {
+            do {
+                try await quizzesModel.toggleFavourite(quiz.id)
             } catch {
                 self.error = error
             }

@@ -23,7 +23,16 @@ struct Endpoints {
             throw QuizzesModelError.internalError(msg: "No se puede procesar la respuesta")
         }
 
-        let surl = "\(urlBase)/api/quizzes/\(quizId)/chech?answer=\(scapedAnswer)&?token=\(token)"
+        let surl = "\(urlBase)/api/quizzes/\(quizId)/check?answer=\(scapedAnswer)&?token=\(token)"
+        guard let url = URL(string: surl) else {
+            throw QuizzesModelError.internalError(msg: "URL incorrecto: \(surl)")
+        }
+        return url
+    }
+
+    static func favourite(quizId: Int) throws(QuizzesModelError) -> URL {
+        let surl = "\(urlBase)/api/users/tokenOwner/favourites/\(quizId)?token=\(token)"
+
         guard let url = URL(string: surl) else {
             throw QuizzesModelError.internalError(msg: "URL incorrecto: \(surl)")
         }

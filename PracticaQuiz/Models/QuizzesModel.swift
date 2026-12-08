@@ -45,7 +45,7 @@ class QuizzesModel {
             }
 
             let decoder = JSONDecoder()
-            guard let checkAnswerDTO = try? decoder.decode([CheckAnswerDTO].self, from: data) else {
+            guard let checkAnswerDTO = try? decoder.decode(CheckAnswerDTO.self, from: data) else {
                 throw QuizzesModelError.corruptedDataError
             }
             return checkAnswerDTO.result
@@ -54,5 +54,33 @@ class QuizzesModel {
             throw QuizzesModelError.modelError(msg: error.localizedDescription)
         }
 
+    }
+
+    // Cambiar el valor de favoritos de un quiz
+    func toggleFavourite(_ quizId: Int) async throws {
+        guard let quizIndex = quizzes.firstIndex(where: { quiz in quiz.id == quizId }) else {
+            throw QuizzesModelError.internalError(msg: "No existe en modelo")
+        }
+
+        var newValue = !quizzes[quizIndex].favourite
+
+        let url = try Endpoints.favourite(quizId: quizId)
+
+        var request = URLRequest(url: url)
+        request.httpMethod = newValue ? "PUT" : "DELETE"
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
+            throw QuizzesModelError.internalError(msg: "Respuesta inválida del servidor")
+        }
+
+        let decoder = JSONDecoder()
+        guard let favouriteDTO = try? decoder.decode(FavouriteDTO.self, from: data) else {
+            throw QuizzesModelError.corruptedDataError
+        }
+
+        newValue = favouriteDTO.favourite
+        quizzes[quizIndex].favourite = newValue
     }
 }
