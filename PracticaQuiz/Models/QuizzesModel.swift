@@ -26,11 +26,33 @@ class QuizzesModel {
                 throw QuizzesModelError.corruptedDataError
             }
 
-            let quizzes = quizzesDTOs.map({ $0.toQuiz() })
+            quizzes = quizzesDTOs.map({ $0.toQuiz() })
 
-            self.quizzes = Array(quizzes.shuffled().prefix(10))
         } catch {
             throw QuizzesModelError.modelError(msg: error.localizedDescription)
         }
+    }
+
+    // comprobar si una respuesta es correcta
+    func checkAnswer(_ answer: String, for quizId: Int) async throws -> Bool {
+        let url = try Endpoints.check(quizId: quizId, answer: answer)
+
+        do {
+            let (data, response) = try await URLSession.shared.data(from: url)
+
+            guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
+                throw QuizzesModelError.internalError(msg: "Respuesta inválida del servidor")
+            }
+
+            let decoder = JSONDecoder()
+            guard let checkAnswerDTO = try? decoder.decode([CheckAnswerDTO].self, from: data) else {
+                throw QuizzesModelError.corruptedDataError
+            }
+            return checkAnswerDTO.result
+
+        } catch {
+            throw QuizzesModelError.modelError(msg: error.localizedDescription)
+        }
+
     }
 }
