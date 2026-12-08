@@ -10,6 +10,9 @@ class QuizzesModel {
 
     var quizzes = [Quiz]()
 
+    var solvedQuizzes: Set<Int> = []
+    var TotalsolvedQuizzes: Set<Int> = []
+
     //descargar los datos del repositorio
     func download() async throws(QuizzesModelError) {
         let url = try Endpoints.random10()
