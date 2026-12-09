@@ -2,9 +2,9 @@ import SwiftUI
 
 struct QuizPlayView: View {
 
-    @Enviroment(\.verticalSizeClass) var verticalSizeClass
+    @Environment(\.verticalSizeClass) var verticalSizeClass
 
-    @Enviroment(QuizzesModel.self) var QuizzesModel: QuizzesModel
+    @Environment(QuizzesModel.self) var quizzesModel: QuizzesModel
 
     var quiz: Quiz
 
@@ -17,11 +17,11 @@ struct QuizPlayView: View {
     @State var checkResult = false
 
     var body: some View {
-        Vstack {
+        VStack {
             title
             Spacer()
             if verticalSizeClass == .regular {
-                Vstack {
+                VStack {
                     responseInput
                     Spacer()
                     attachment
@@ -30,8 +30,8 @@ struct QuizPlayView: View {
                     atuthor
                 }
             } else {
-                Hstack {
-                    Vstack {
+                HStack {
+                    VStack {
                         responseInput
                         Spacer()
                         atuthor
@@ -48,24 +48,24 @@ struct QuizPlayView: View {
     }
 
     private var title: some View {
-        Hstack {
+        HStack {
             Text(quiz.question)
                 .lineLimit(4)
                 .font(.largeTitle)
             Button {
                 toggleFavourite()
             } label: {
-                Image(quiz.fauvorite ? .starYellow : .starGrey)
-                    .resizeable()
+                Image(quiz.favuorite ? .starYellow : .starGrey)
+                    .resizable()
                     .frame(width: 30, height: 30)
-                    .scaleToFill()
+                    .scaledToFill()
                     .shadow(color: .black, radius: 8, x: 0, y: 0)
             }
         }
     }
 
     private var responseInput: some View {
-        Vstack {
+        VStack {
             TextField(
                 "escriba su respuesta",
                 text: self.$answer
@@ -74,7 +74,7 @@ struct QuizPlayView: View {
                 checkAnswer()
             }
             .textFieldStyle(.roundedBorder)
-            .font(body)
+            .font(.body)
 
             if checkingResponse {
                 ProgressView()
@@ -101,9 +101,9 @@ struct QuizPlayView: View {
     }
 
     private var atuthor: some View {
-        Hstack {
+        HStack {
             Spacer()
-            Text(quiz.AuthorName)
+            Text(quiz.authorthorName)
                 .font(.footnote)
             EasyAsyncImage(url: quiz.authorPhotoURL)
                 .easyCircle()
@@ -119,12 +119,12 @@ struct QuizPlayView: View {
                 defer {
                     checkingResponse = false
                 }
-                checkResult = try await quizzesModel.checkAnswer(answer, quiz.id)
+                checkResult = try await quizzesModel.checkAnswer(answer, for: quiz.id)
 
                 if checkResult {
                     quizzesModel.addSolved(quizId: quiz.id)
                 }
-                showingCheckResultAlert = True
+                showingCheckResultAlert = true
             } catch {
                 self.error = error
             }
@@ -151,7 +151,7 @@ struct QuizPlayView: View {
                 authorName: "Felix",
                 authorPhotoURL: URL(string: "https://example.com/author.png"),
                 attachmentURL: URL(string: "https://example.com/attachment.jpg"),
-                fauvorite: true)
+                favourite: true)
         )
     }
 }

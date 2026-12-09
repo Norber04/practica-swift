@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct QuizzesListView: View {
-    @Enviroment(QuizzesModel.self) var QuizzesModel: QuizzesModel
+    @Enviroment(QuizzesModel.self) var quizzesModel: QuizzesModel
 
     @State var error: Error?
 
@@ -30,13 +30,13 @@ struct QuizzesListView: View {
                 ToolbarItemGroup(placement: .navigationBarLeading) {
                     Label("\(quizzesModel.solvedQuizzes.count)", systemImage: "hand.thumbsup")
                         .font(.footnote)
-                        .foregroundStyle(.Greeen)
+                        .foregroundStyle(.green)
                         .labelStyle(.titleAndIcon)
                         .fixedSize()
 
                     Label("\(quizzesModel.totalSolvedQuizzes.count)", systemImage: "medal")
                         .font(.footnote)
-                        .foregroundStyle(.Red)
+                        .foregroundStyle(.red)
                         .labelStyle(.titleAndIcon)
                         .fixedSize()
                 }
@@ -64,5 +64,5 @@ struct QuizzesListView: View {
     @Previewable @State var quizzesModel = QuizzesModel()
 
     QuizzesListView()
-        .enviroment(quizzesModel)
+        .environment(quizzesModel)
 }

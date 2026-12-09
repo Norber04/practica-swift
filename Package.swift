@@ -7,8 +7,11 @@ let package = Package(
     targets: [
         .target(
             name: "PracticaQuiz",
-            path: "PracticaQuiz/Models",
-            exclude: ["quizzes.json"]
+            path: "PracticaQuiz",
+            exclude: [
+                "Views",
+                "App",
+            ]
         )
     ]
 )

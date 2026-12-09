@@ -3,22 +3,22 @@ import SwiftUI
 struct QuizRowView: View {
 
     var quiz: Quiz
-    var body: some view {
+    var body: some View {
         HStack {
             EasyAsyncImage(url: quiz.attachmentURL)
                 .frame(width: 50, height: 50)
-                .easyRoundedCircle()
+                .easyCircle()
             VStack {
-                Hstack {
-                    Image(quiz.fauvorite ? .starYellow : .starGrey)
-                        .resizeable()
+                HStack {
+                    Image(quiz.favourite ? .starYellow : .starGrey)
+                        .resizable()
                         .frame(width: 30, height: 30)
-                        .scaleToFill()
+                        .scaledToFill()
                         .shadow(color: .black, radius: 8, x: 0, y: 0)
 
-                    Hstack {
+                    HStack {
                         Spacer()
-                        Text(quiz.AuthorName)
+                        Text(quiz.authorName)
                             .font(.footnote)
                         EasyAsyncImage(url: quiz.authorPhotoURL)
                             .easyCircle()
