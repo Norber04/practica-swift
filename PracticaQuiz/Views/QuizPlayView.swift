@@ -108,9 +108,6 @@ struct QuizPlayView: View {
             EasyAsyncImage(url: quiz.authorPhotoURL)
                 .easyCircle()
                 .frame(width: 20, height: 20)
-
-            Text(quiz.AuthorName)
-                .font(.footnote)
         }
 
     }
